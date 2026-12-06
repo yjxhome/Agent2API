@@ -15,30 +15,34 @@ use super::{client, UpdateError};
 pub const ORIGIN: &str = "https://gitee.com";
 /// Gitee v5 API：供 `{API_BASE}/repos/{repository}/releases/...` 形态的实时回退使用。
 pub const API_BASE: &str = "https://gitee.com/api/v5";
-pub const PLUGIN_BASE: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/plugins";
+pub const PLUGIN_BASE: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/plugins";
 pub const CDN_ORIGIN: &str = "https://gitee.com";
-pub const CDN_FEEDS_BASE: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds";
-pub const CDN_APP_INDEX_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/updates/app.json";
-pub const CDN_RELEASES_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/updates/releases.json";
-pub const CDN_PLUGIN_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/plugins/catalog.json";
-pub const CDN_COMMUNITY_WASM_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/plugins/community-wasm.json";
-pub const API_COMMUNITY_WASM_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/plugins/community-wasm.json";
-pub const CDN_COMMUNITY_PLUGINS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/plugins/community-plugins.json";
-pub const API_COMMUNITY_PLUGINS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/plugins/community-plugins.json";
-pub const CDN_COMMUNITY_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/community/catalog.json";
-pub const CDN_COMMUNITY_DISTRIBUTION_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/community/distribution.json";
-pub const CDN_COMMUNITY_REGISTRY_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/community/registry.json";
-pub const CDN_UPSTREAM_VERSIONS_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/providers/upstream-versions.json";
-pub const API_UPSTREAM_VERSIONS_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/providers/upstream-versions.json";
-pub const CDN_MODELS_METADATA_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/providers/models-metadata.json";
-pub const API_MODELS_METADATA_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/providers/models-metadata.json";
-pub const CDN_MODELS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/providers/models-catalog.json";
-pub const API_MODELS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/providers/models-catalog.json";
+pub const CDN_FEEDS_BASE: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds";
+pub const CDN_APP_INDEX_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/updates/app.json";
+pub const CDN_RELEASES_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/updates/releases.json";
+pub const CDN_PLUGIN_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/plugins/catalog.json";
+pub const CDN_COMMUNITY_WASM_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/plugins/community-wasm.json";
+pub const API_COMMUNITY_WASM_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/plugins/community-wasm.json";
+pub const CDN_COMMUNITY_PLUGINS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/plugins/community-plugins.json";
+pub const API_COMMUNITY_PLUGINS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/plugins/community-plugins.json";
+pub const CDN_COMMUNITY_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/community/catalog.json";
+pub const CDN_COMMUNITY_DISTRIBUTION_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/community/distribution.json";
+pub const CDN_COMMUNITY_REGISTRY_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/community/registry.json";
+pub const CDN_UPSTREAM_VERSIONS_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/providers/upstream-versions.json";
+pub const API_UPSTREAM_VERSIONS_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/providers/upstream-versions.json";
+pub const CDN_MODELS_METADATA_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/providers/models-metadata.json";
+pub const API_MODELS_METADATA_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/providers/models-metadata.json";
+pub const CDN_MODELS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/providers/models-catalog.json";
+pub const API_MODELS_CATALOG_URL: &str = "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/providers/models-catalog.json";
 
 /// 发布仓路径前缀（白名单统一判断用）。
 const REPO_PATH: &str = "/yjxhome/aiapi-release";
 /// Gitee v5 API 路径前缀。
 const REPO_API_PATH: &str = "/api/v5/repos/yjxhome/aiapi-release";
+/// raw 文件的跳转目标（签名 URL，必须带查询参数）。
+const RAW_HOST: &str = "https://raw.giteeusercontent.com";
+/// Release 附件的最终下载宿主（带 token 查询参数）。
+const ATTACH_HOST: &str = "https://foruda.gitee.com";
 
 pub struct JsonResponse {
     pub value: Value,
@@ -74,8 +78,16 @@ fn percent_decode_segment(value: &str) -> Option<String> {
 pub fn trusted_url(value: &str) -> bool {
     url::Url::parse(value).is_ok_and(|url| {
         let origin = url.origin().ascii_serialization();
-        let allowed_origin = origin == ORIGIN
-            && (url.path().starts_with(&format!("{REPO_PATH}/")) || url.path().starts_with(&format!("{REPO_API_PATH}/")));
+        let path = url.path();
+        let allowed_origin = if origin == ORIGIN {
+            path.starts_with(&format!("{REPO_PATH}/")) || path.starts_with(&format!("{REPO_API_PATH}/"))
+        } else if origin == RAW_HOST {
+            path.starts_with(&format!("{REPO_PATH}/raw/"))
+        } else if origin == ATTACH_HOST {
+            path.starts_with("/attach_file/")
+        } else {
+            false
+        };
         allowed_origin
             && url.username().is_empty()
             && url.password().is_none()
@@ -85,9 +97,13 @@ pub fn trusted_url(value: &str) -> bool {
 
 pub fn api_url(value: &str) -> bool {
     trusted_url(value) && url::Url::parse(value).is_ok_and(|url| {
+        let origin = url.origin().ascii_serialization();
         let path = url.path();
-        if path.starts_with(&format!("{REPO_PATH}/raw/")) {
-            // raw 静态 feed：不允许带查询参数
+        if origin == RAW_HOST {
+            // 签名 URL 天然带 signature 查询参数
+            path.starts_with(&format!("{REPO_PATH}/raw/"))
+        } else if path.starts_with(&format!("{REPO_PATH}/raw/")) {
+            // gitee.com 上的 raw 入口不允许带查询参数
             url.query().is_none()
         } else {
             path.starts_with(&format!("{REPO_API_PATH}/"))
@@ -95,12 +111,16 @@ pub fn api_url(value: &str) -> bool {
     })
 }
 
-/// 安装包 / 插件包下载地址：Gitee Release 附件的两种形态。
-///   · `/releases/download/{tag}/{name}`（CI 写入 feed 的首选形态）
-///   · `/attach_files/{id}/download/{name}`（Gitee 后台生成的原生形态，容忍跳转）
+/// 安装包 / 插件包下载地址：Gitee Release 附件的完整跳转链。
+///   `releases/download/{tag}/{name}` → `attach_files/{id}/download/{name}` → `foruda.gitee.com/attach_file/...?token=...`
 pub fn download_url(value: &str) -> bool {
     trusted_url(value) && url::Url::parse(value).is_ok_and(|url| {
+        let origin = url.origin().ascii_serialization();
         let path = url.path();
+        if origin == ATTACH_HOST {
+            // 最终下载宿主：token 查询参数即访问凭证
+            return path.starts_with("/attach_file/");
+        }
         let valid_path = path.starts_with(&format!("{REPO_PATH}/releases/download/"))
             || path.starts_with(&format!("{REPO_PATH}/attach_files/"));
         valid_path && url.query().is_none()
@@ -287,7 +307,7 @@ mod tests {
             "https://gitee.com/yjxhome/aiapi-release/releases/download/v3.6.0/AIAPI_3.6.0_x64-setup.exe"
         ));
         assert!(!plugin_download_url(
-            "https://gitee.com/yjxhome/aiapi-release/raw/main/feeds/plugins/catalog.json"
+            "https://gitee.com/yjxhome/aiapi-release/raw/master/feeds/plugins/catalog.json"
         ));
         assert!(!plugin_download_url(
             "https://gitee.com/yjxhome/aiapi-release/releases/download/v1/demo.zip?foo=1"
@@ -297,6 +317,26 @@ mod tests {
         ));
         assert!(!plugin_download_url(
             "https://example.com/yjxhome/aiapi-release/releases/download/v1/demo.zip"
+        ));
+    }
+
+    #[test]
+    fn gitee_redirect_hosts_pass_their_own_whitelists() {
+        // raw feed 的签名跳转目标
+        assert!(api_url(
+            "https://raw.giteeusercontent.com/yjxhome/aiapi-release/raw/master/feeds/updates/app.json?signature=abc123"
+        ));
+        assert!(!api_url(
+            "https://raw.giteeusercontent.com/other/repo/raw/master/feeds/updates/app.json?signature=abc123"
+        ));
+        // 附件最终下载宿主（token 查询参数合法）
+        assert!(download_url(
+            "https://foruda.gitee.com/attach_file/1796538095459128720/aiapi_3.6.2_x64-setup.exe?token=abc&ts=1&attname=AIAPI_3.6.2_x64-setup.exe"
+        ));
+        assert!(!download_url("https://foruda.gitee.com/other/path/file.exe?token=abc"));
+        // gitee.com 上的入口地址不允许带查询参数
+        assert!(!download_url(
+            "https://gitee.com/yjxhome/aiapi-release/releases/download/v3.6.2/AIAPI_3.6.2_x64-setup.exe?foo=1"
         ));
     }
 }
