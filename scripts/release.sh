@@ -43,7 +43,7 @@ RUN_ID="${2:-}"
 
 # 构建 run 与 Release 所在的仓库（见文件头）。默认值与 `version.rs` 的
 # `DEFAULT_REPO` 一致；换构建仓库时三处一起改。
-BUILD_REPO="${BUILD_REPO:-Agent2Builder/agent2api-releases}"
+BUILD_REPO="${BUILD_REPO:-yjxhome/agent2api-releases}"
 export BUILD_REPO
 
 # ── 两个仓库、两把凭据 ────────────────────────────────────────

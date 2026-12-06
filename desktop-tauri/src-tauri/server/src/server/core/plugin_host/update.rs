@@ -8,7 +8,7 @@ pub(crate) use super::packages::MAX_PACK_BYTES;
 use crate::server::core::update::{compare_versions, is_prerelease_version, website, UpdateError};
 
 pub const INDEX_SOURCE: &str = website::PLUGIN_BASE;
-pub const FALLBACK_REPO: &str = "Agent2Builder/agent2api-providers-releases";
+pub const FALLBACK_REPO: &str = "yjxhome/aiapi-release";
 const QUERY_TIMEOUT_MS: u64 = 30_000;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]

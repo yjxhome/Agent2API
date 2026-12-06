@@ -55,7 +55,7 @@ pub fn cached() -> AppIndex {
 
 pub async fn resolve() -> AppIndex {
     let previous = cached();
-    let fallback = format!("{}/app.json", super::website::API_BASE);
+    let fallback = super::website::CDN_APP_INDEX_URL.to_string();
     let response = match super::website::fetch_json_with_fallback(super::website::CDN_APP_INDEX_URL, &fallback, 15_000).await {
         Ok(response) if response.status.is_success() => response,
         _ => return previous,

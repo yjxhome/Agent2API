@@ -16,11 +16,11 @@ use serde_json::Value;
 
 use crate::server::config::UpdateChannels;
 
-/// 官网发布策略尚未取得时使用的产物标识；所有查询仍通过官网。
-pub const DEFAULT_REPO: &str = "Agent2Builder/agent2api-releases";
+/// 客户端更新检查面向的发布仓（Gitee）；所有查询仍通过 feed / Gitee API。
+pub const DEFAULT_REPO: &str = "yjxhome/aiapi-release";
 
 /// 项目主页与开源链接不属于更新来源。
-pub const SOURCE_REPO: &str = "aimod-cc/Agent2API";
+pub const SOURCE_REPO: &str = "yjxhome/Agent2API";
 
 pub fn api_base() -> &'static str {
     super::website::API_BASE

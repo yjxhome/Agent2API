@@ -55,8 +55,10 @@ pub async fn trusted_digest(value: &str) -> Option<(String, u64)> {
     let url = url::Url::parse(value).ok()?;
     let parts: Vec<_> = url.path_segments()?.collect();
     let (repository, tag) = match parts.as_slice() {
-        ["downloads", owner, repo, tag, _name] => (format!("{owner}/{repo}"), *tag),
-        ["agent2api", "installers", owner, repo, tag, _hash, _name] => (format!("{owner}/{repo}"), *tag),
+        // Gitee Release 附件：/yjxhome/aiapi-release/releases/download/{tag}/{name}
+        ["yjxhome", "aiapi-release", "releases", "download", tag, _name] => (super::version::DEFAULT_REPO.to_string(), *tag),
+        // Gitee 原生附件地址不携带 tag，只能靠 feed 缓存命中，走不了实时 API 回退
+        ["yjxhome", "aiapi-release", "attach_files", _fid, "download", _name] => (super::version::DEFAULT_REPO.to_string(), ""),
         _ => return None,
     };
     if let Ok(feed) = website::fetch_json(website::CDN_RELEASES_URL, 15_000).await {
@@ -69,6 +71,7 @@ pub async fn trusted_digest(value: &str) -> Option<(String, u64)> {
             }
         }
     }
+    if tag.is_empty() { return None; }
     let endpoint = format!("{}/repos/{repository}/releases/tags/{tag}", website::API_BASE);
     let response = website::fetch_json(&endpoint, 15_000).await.ok()?;
     if !response.status.is_success() { return None; }
@@ -90,10 +93,10 @@ mod tests {
 
     #[tokio::test]
     async fn download_plan_includes_url_and_legacy_urls_array() {
-        let repository = "Agent2Builder/agent2api-releases";
+        let repository = "yjxhome/aiapi-release";
         let tag = "v3.5.0-test-compat";
-        let name = "Agent2API_3.5.0-test-compat_android.apk";
-        let url = format!("https://agent2api.dev/downloads/{repository}/{tag}/{name}");
+        let name = "AIAPI_3.5.0-test-compat_android.apk";
+        let url = format!("https://gitee.com/yjxhome/aiapi-release/releases/download/{tag}/{name}");
         let hex_hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
         let payload = json!({
             "tag_name": tag,

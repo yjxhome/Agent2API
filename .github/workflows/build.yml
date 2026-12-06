@@ -215,7 +215,7 @@ jobs:
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.BUILDER_DISPATCH_TOKEN }}
-          repository: Agent2Builder/agent2api-releases
+          repository: yjxhome/agent2api-releases
           event-type: release
           client-payload: '{"ref": "${{ steps.meta.outputs.ref }}", "version": "${{ steps.meta.outputs.version }}"}'
 

@@ -36,7 +36,7 @@ async fn fetch(tag: &str) -> Result<VerifiedRelease, UpdateError> {
         .redirect(reqwest::redirect::Policy::none())
         .user_agent("agent2api-service-updater")
         .build().map_err(|error| UpdateError::new(error.to_string()))?;
-    let fallback_index_url = format!("{}/app.json", website::API_BASE);
+    let fallback_index_url = website::CDN_APP_INDEX_URL.to_string();
     let index_bytes = get_with_fallback(&client, website::CDN_APP_INDEX_URL, &fallback_index_url, 64 * 1024).await?;
     let index: Value = serde_json::from_slice(&index_bytes)
         .map_err(|_| UpdateError::new("官网更新索引格式异常"))?;
